@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avenix OS</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+
+<div id="login-screen">
+<div class="login-bg"></div>
+<div class="login-container">
+<div class="login-logo">Avenix</div>
+<div class="login-subtitle">a desktop in your browser</div>
+<div id="user-select" class="user-select"></div>
+<div id="login-form" class="login-form hidden">
+<div id="login-avatar" class="login-avatar"><i class="fas fa-user"></i></div>
+<div id="login-username" class="login-username"></div>
+<div class="password-input-wrap">
+<input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+<i class="fas fa-eye password-toggle" id="password-toggle"></i>
+</div>
+<button id="login-btn" class="login-btn">Sign In</button>
+<button id="login-back-btn" class="login-back-btn">← Back</button>
+<p id="login-error" class="login-error hidden">Incorrect password</p>
+</div>
+<div id="login-no-users" class="hidden">
+<p>No accounts yet</p>
+<button id="create-account-btn" class="login-btn">Create Account</button>
+<button id="guest-login-btn" class="login-btn secondary">Guest Mode</button>
+</div>
+<div id="register-form" class="login-form hidden">
+<h3>Create Account</h3>
+<input type="text" id="reg-username" placeholder="Username">
+<input type="password" id="reg-password" placeholder="Password">
+<input type="password" id="reg-confirm" placeholder="Confirm">
+<button id="register-btn" class="login-btn">Create</button>
+<button id="register-back-btn" class="login-back-btn">← Back</button>
+<p id="register-error" class="login-error hidden"></p>
+</div>
+</div>
+</div>
+
+<div id="os-container" class="hidden">
+<!-- menu bar -->
+<div id="menubar">
+<div class="menubar-left">
+<div class="menubar-apple" id="start-btn">⌘</div>
+
+</div>
+<div class="menubar-center" id="menubar-title"></div>
+<div class="menubar-right">
+<div id="menubar-notif" title="Notifications"><i class="fas fa-bell"></i><span id="notif-badge" class="notif-badge hidden">0</span></div>
+<span id="menubar-clock"></span>
+</div>
+</div>
+
+<!-- desktop -->
+<div id="desktop">
+<div id="desktop-wallpaper"></div>
+<div id="desktop-icons"></div>
+<div id="desktop-selection" class="hidden"></div>
+</div>
+
+<!-- windows -->
+<div id="windows-container"></div>
+
+<!-- dock -->
+<div id="dock"></div>
+
+<!-- launchpad overlay (replaces start menu) -->
+<div id="start-menu" class="hidden">
+<div class="start-header">
+<div class="start-user-avatar"><i class="fas fa-user"></i></div>
+<div id="start-user-name">User</div>
+</div>
+<div class="start-search">
+<input type="text" id="start-search" placeholder="Search apps...">
+</div>
+<div class="start-apps" id="start-apps"></div>
+<div class="start-footer">
+<button id="start-settings" class="start-footer-btn"><i class="fas fa-cog"></i> Settings</button>
+<button id="start-lock" class="start-footer-btn"><i class="fas fa-lock"></i> Lock</button>
+<button id="start-logout" class="start-footer-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+</div>
+
+<!-- notifications -->
+<div id="notif-container" class="notif-container"></div>
+<div id="context-menu" class="context-menu hidden"></div>
+<div id="alt-tab-switcher" class="alt-tab-switcher hidden"></div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<script src="js/filesystem.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/matrixRain.js"></script>
+<script src="js/windowManager.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/taskbar.js"></script>
+<script src="js/notification.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/easterEggs.js"></script>
+<script src="js/appStore.js"></script>
+<script src="js/apps/fileManager.js"></script>
+<script src="js/apps/browser.js"></script>
+<script src="js/textEditor.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/calculator.js"></script>
+<script src="js/apps/musicPlayer.js"></script>
+<script src="js/apps/notes.js"></script>
+<script src="js/apps/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
